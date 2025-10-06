@@ -1,0 +1,43 @@
+# MODIFIED BY Perplexity: SEO robots.txt for search engine crawling
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://ai-fitness-coach.com/sitemap.xml
+
+# Crawl-delay for heavy crawlers
+User-agent: Googlebot
+Crawl-delay: 1
+
+User-agent: Bingbot
+Crawl-delay: 1
+
+# Block access to admin/development files
+Disallow: /api-stubs/
+Disallow: /tests/
+Disallow: /.github/
+Disallow: /node_modules/
+Disallow: /cypress/
+Disallow: /*.json$
+Disallow: /*.log$
+
+# Allow access to important assets
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.png$
+Allow: /*.webp$
+Allow: /*.pdf$
+
+# Social media crawlers
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /

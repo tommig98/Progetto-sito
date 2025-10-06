@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "user": {
+    "id": 123,
+    "name": "Demo User",
+    "email": "demo@example.com",
+    "subscription": "trial",
+    "trialDays": 14
+  },
+  "token": "demo_token_123456"
+}

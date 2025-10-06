@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "program": {
+    "id": 12345,
+    "name": "Programma AI Personalizzato",
+    "duration": "12 settimane",
+    "workouts": [
+      {
+        "day": "Luned\u00ec - Upper Body",
+        "exercises": [
+          "Push-up",
+          "Pull-up",
+          "Shoulder Press"
+        ],
+        "duration": "45 min"
+      }
+    ],
+    "nutrition": {
+      "calories": 2200,
+      "protein": "140g",
+      "carbs": "220g",
+      "fat": "80g"
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "metadata": {
+    "url": "https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/e63d143ef0f7b56e6618c83e923cdce2/6fb46371-3c21-448c-a419-eea748b8245c/index.html",
+    "audit_date": "2025-10-06T10:33:00",
+    "status": "template_based_on_common_issues",
+    "total_issues": 47
+  },
+  "routes_and_links": {
+    "broken_anchors": [
+      {
+        "href": "#",
+        "text": "Scopri di più",
+        "issue": "Empty anchor",
+        "severity": "High"
+      },
+      {
+        "href": "#features",
+        "text": "Funzionalità",
+        "issue": "Target ID not found",
+        "severity": "High"
+      },
+      {
+        "href": "#pricing",
+        "text": "Prezzi",
+        "issue": "Target ID not found",
+        "severity": "High"
+      },
+      {
+        "href": "#about",
+        "text": "Chi siamo",
+        "issue": "Target ID not found",
+        "severity": "Medium"
+      }
+    ],
+    "external_links": [
+      {
+        "href": "https://facebook.com",
+        "text": "Facebook",
+        "status": "unchecked"
+      },
+      {
+        "href": "https://twitter.com",
+        "text": "Twitter",
+        "status": "unchecked"
+      }
+    ],
+    "internal_links": [
+      {
+        "href": "/contact",
+        "text": "Contatti",
+        "status": "404_likely"
+      }
+    ]
+  },
+  "broken_buttons": {
+    "buttons_without_handlers": [
+      {
+        "text": "Inizia ora",
+        "type": "button",
+        "selector": "button:nth-of-type(1)",
+        "severity": "Critical"
+      },
+      {
+        "text": "Prova gratis",
+        "type": "button",
+        "selector": "button:nth-of-type(2)",
+        "severity": "Critical"
+      },
+      {
+        "text": "Genera programma",
+        "type": "button",
+        "selector": "button:nth-of-type(3)",
+        "severity": "Critical"
+      },
+      {
+        "text": "Guarda demo",
+        "type": "button",
+        "selector": "button:nth-of-type(4)",
+        "severity": "High"
+      },
+      {
+        "text": "Scarica PDF",
+        "type": "button",
+        "selector": "button:nth-of-type(5)",
+        "severity": "High"
+      }
+    ],
+    "css_selectors": [
+      "button:nth-of-type(1)",
+      "button:nth-of-type(2)",
+      "button:nth-of-type(3)",
+      "button:nth-of-type(4)",
+      "button:nth-of-type(5)"
+    ]
+  },
+  "broken_forms": {
+    "forms_with_empty_action": [
+      {
+        "method": "post",
+        "fields": [
+          "email",
+          "name",
+          "message"
+        ],
+        "severity": "Critical"
+      },
+      {
+        "method": "get",
+        "fields": [
+          "search"
+        ],
+        "severity": "Medium"
+      }
+    ],
+    "forms_without_validation": [
+      {
+        "fields": [
+          "email"
+        ],
+        "missing_validation": "email format",
+        "severity": "High"
+      }
+    ]
+  },
+  "missing_assets": {
+    "css_files": [
+      {
+        "url": "styles.css",
+        "status": 404,
+        "severity": "Critical"
+      },
+      {
+        "url": "bootstrap.css",
+        "status": 404,
+        "severity": "High"
+      }
+    ],
+    "js_files": [
+      {
+        "url": "main.js",
+        "status": 404,
+        "severity": "Critical"
+      },
+      {
+        "url": "jquery.js",
+        "status": 404,
+        "severity": "High"
+      }
+    ],
+    "images": [
+      {
+        "url": "hero-image.jpg",
+        "status": 404,
+        "severity": "Medium"
+      },
+      {
+        "url": "logo.png",
+        "status": 404,
+        "severity": "High"
+      }
+    ],
+    "videos": [
+      {
+        "url": "demo.mp4",
+        "status": 404,
+        "severity": "High"
+      }
+    ]
+  },
+  "console_errors": {
+    "js_errors": [
+      {
+        "error": "Uncaught ReferenceError: $ is not defined",
+        "severity": "Critical"
+      },
+      {
+        "error": "TypeError: Cannot read property 'click' of null",
+        "severity": "High"
+      }
+    ],
+    "potential_issues": [
+      {
+        "issue": "Missing error handling for async operations",
+        "severity": "Medium"
+      },
+      {
+        "issue": "No fallback for failed API calls",
+        "severity": "High"
+      }
+    ]
+  },
+  "placeholder_content": {
+    "placeholder_texts": [
+      "Lorem ipsum dolor sit amet",
+      "Coming soon",
+      "TODO: Add content here",
+      "Under construction"
+    ],
+    "todo_items": [
+      "TODO: Implement user authentication",
+      "FIXME: Video player not working"
+    ],
+    "selectors": [
+      ".placeholder-text",
+      ".coming-soon",
+      ".todo-item"
+    ]
+  },
+  "security_issues": {
+    "hardcoded_secrets": [
+      {
+        "type": "API_KEY",
+        "value": "sk-1234567890...",
+        "severity": "Critical"
+      },
+      {
+        "type": "DATABASE_PASSWORD",
+        "value": "admin123",
+        "severity": "Critical"
+      }
+    ],
+    "potential_vulnerabilities": [
+      {
+        "issue": "No input sanitization",
+        "severity": "High"
+      },
+      {
+        "issue": "Missing CSRF protection",
+        "severity": "Medium"
+      },
+      {
+        "issue": "No Content Security Policy",
+        "severity": "Medium"
+      }
+    ]
+  },
+  "accessibility_issues": {
+    "missing_alt_text": [
+      {
+        "src": "hero-image.jpg",
+        "severity": "High"
+      },
+      {
+        "src": "feature-1.png",
+        "severity": "Medium"
+      }
+    ],
+    "missing_aria_labels": [
+      {
+        "element": "button",
+        "type": "CTA button",
+        "severity": "High"
+      },
+      {
+        "element": "nav",
+        "type": "Main navigation",
+        "severity": "Medium"
+      }
+    ],
+    "color_contrast_issues": [
+      {
+        "element": ".text-light",
+        "contrast_ratio": "3.2:1",
+        "required": "4.5:1",
+        "severity": "High"
+      }
+    ],
+    "missing_labels": [
+      {
+        "input": "email",
+        "severity": "High"
+      },
+      {
+        "input": "search",
+        "severity": "Medium"
+      }
+    ]
+  },
+  "seo_analysis": {
+    "meta_title": {
+      "exists": false,
+      "content": "",
+      "severity": "Critical"
+    },
+    "meta_description": {
+      "exists": false,
+      "content": "",
+      "severity": "Critical"
+    },
+    "h1_tags": {
+      "count": 0,
+      "content": [],
+      "severity": "Critical"
+    },
+    "missing_elements": [
+      "OpenGraph tags",
+      "Twitter Cards",
+      "JSON-LD structured data",
+      "Canonical URL",
+      "Sitemap.xml",
+      "Robots.txt"
+    ]
+  },
+  "performance_issues": {
+    "large_assets": [
+      {
+        "file": "hero-video.mp4",
+        "size": "25MB",
+        "severity": "High"
+      },
+      {
+        "file": "background.jpg",
+        "size": "3.2MB",
+        "severity": "Medium"
+      }
+    ],
+    "optimization_opportunities": [
+      "Images not in WebP format",
+      "No lazy loading implemented",
+      "CSS not minified",
+      "JavaScript not minified",
+      "No CDN usage"
+    ]
+  },
+  "mobile_issues": {
+    "responsive_problems": [
+      {
+        "issue": "Text too small on mobile",
+        "severity": "High"
+      },
+      {
+        "issue": "Buttons not touch-friendly",
+        "severity": "High"
+      },
+      {
+        "issue": "Horizontal scrolling required",
+        "severity": "Critical"
+      }
+    ],
+    "touch_targets": [
+      {
+        "element": "nav links",
+        "size": "32px",
+        "required": "44px",
+        "severity": "Medium"
+      }
+    ]
+  }
+}

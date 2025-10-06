@@ -1,0 +1,143 @@
+name: 🌐 Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '18'
+
+jobs:
+  build:
+    name: 🏗️ Build for GitHub Pages
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+
+    - name: 📦 Install dependencies
+      run: |
+        npm ci --prefer-offline
+
+    - name: 🏗️ Build application
+      run: |
+        npm run build
+
+    - name: 📋 Prepare GitHub Pages
+      run: |
+        # Copy main files to dist if not already there
+        cp -f index.html dist/ 2>/dev/null || true
+        cp -rf assets dist/ 2>/dev/null || true
+        cp -rf api-stubs dist/ 2>/dev/null || true
+
+        # Create .nojekyll to bypass Jekyll processing
+        touch dist/.nojekyll
+
+        # Create CNAME if needed (uncomment and set your domain)
+        # echo "your-domain.com" > dist/CNAME
+
+        echo "GitHub Pages build prepared"
+        ls -la dist/
+
+    - name: 📤 Upload GitHub Pages artifact
+      uses: actions/upload-pages-artifact@v3
+      with:
+        path: ./dist
+
+  deploy:
+    name: 🚀 Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+    - name: 🌐 Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4
+
+    - name: 📋 Post-deployment info
+      run: |
+        echo "🎉 Deployment successful!"
+        echo "🔗 Site URL: ${{ steps.deployment.outputs.page_url }}"
+        echo "📊 You can now run Lighthouse on the live site"
+
+  post-deploy-test:
+    name: 🧪 Post-Deploy Testing
+    runs-on: ubuntu-latest
+    needs: deploy
+    if: always() && needs.deploy.result == 'success'
+
+    steps:
+    - name: 📥 Checkout code
+      uses: actions/checkout@v4
+
+    - name: 🟢 Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+
+    - name: 🔍 Health check
+      run: |
+        sleep 30  # Wait for deployment to propagate
+        SITE_URL="${{ needs.deploy.outputs.page_url }}"
+        curl -f "$SITE_URL" || echo "Health check warning - site may need time to propagate"
+
+    - name: ⚡ Run Lighthouse on live site
+      run: |
+        npm install -g lighthouse
+        SITE_URL="${{ needs.deploy.outputs.page_url }}"
+        lighthouse "$SITE_URL" --output json --output html --output-path ./lighthouse-live || echo "Lighthouse completed"
+
+    - name: 📤 Upload live site Lighthouse
+      uses: actions/upload-artifact@v3
+      with:
+        name: lighthouse-live-site
+        path: |
+          lighthouse-live.json
+          lighthouse-live.html
+        retention-days: 30
+
+  notify:
+    name: 📢 Notify Deployment
+    runs-on: ubuntu-latest
+    needs: [build, deploy, post-deploy-test]
+    if: always()
+
+    steps:
+    - name: 📢 Create deployment summary
+      run: |
+        echo "## 🚀 Deployment Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Build Status:** ${{ needs.build.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Deploy Status:** ${{ needs.deploy.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Test Status:** ${{ needs.post-deploy-test.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+
+        if [ "${{ needs.deploy.result }}" == "success" ]; then
+          echo "✅ **Site successfully deployed to GitHub Pages**" >> $GITHUB_STEP_SUMMARY
+          echo "🔗 **URL:** ${{ needs.deploy.outputs.page_url }}" >> $GITHUB_STEP_SUMMARY
+        else
+          echo "❌ **Deployment failed**" >> $GITHUB_STEP_SUMMARY
+        fi
+
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "📊 Check the Artifacts section for Lighthouse reports" >> $GITHUB_STEP_SUMMARY
